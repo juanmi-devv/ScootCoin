@@ -22,6 +22,7 @@
                 <a href="../pages/carrito.html"><img src="../Imagenes/shopping_cart_39dp_000000_FILL0_wght400_GRAD0_opsz40.svg" alt="Carrito"></a>
             </div>
         </header>
+        
         <nav>
             <a href="../index.html">Inicio</a>
             <a href="../pages/about-us.html">About us</a>
@@ -31,8 +32,10 @@
             <a href="../pages/Scooter-completo.html">Scooter completo</a>
             <a href="../pages/tablas.html">Tablas</a>
         </nav>
+
     </div>
     <main>
+
     <form action="#" method="get">
     <section style="align-items: center;">
     <h1>Regístrate</h1>
@@ -40,18 +43,24 @@
         <img src="../Imagenes/Vector.svg" alt="Imagen de login">
     </div>
     <!--El patrón requiere que la longitud este entre 5 y 50 caracteres, exige caracteres que no coincidad con @, require @, exige el caracter ., y la extensión debe de tener solamente letras, mínimo 2 -->
+    
     <label><br> 
-        <input type="email" placeholder="Ej: usuario@gmail.com" minlength="5" maxlength="50" pattern="[^@]+@[^@]+\.[a-zA-Z]{2,}" required>
+        <input id="user" type="email" placeholder="Ej: usuario@gmail.com" minlength="5" maxlength="50" pattern="[^@]+@[^@]+\.[a-zA-Z]{2,}" required>
     </label><br><br>
+    
     <!--El patrón requiere que la longitud mínima sea 6 caracteres-->
+    
     <label>
-        <input type="text" placeholder="Password" pattern=".{6,}" required>
+        <input id="pass" type="password" placeholder="Password" pattern=".{6,}" required>
     </label><br><br>
+    
     <label>
-        <input type="submit" value="Iniciar sesión">
+        <input type="button" value="Iniciar sesión" onclick="login()">
     </label>
+    
     </section>
     </form>
     </main>
+    <script src="../JS/server.js"></script>
 </body>
 </html>
