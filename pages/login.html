@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="../CSS/style.css">
 </head>
 <body>
+
     <div class="contenedor-fijo">  
         <header>
             <div class="top-header">
@@ -14,53 +15,37 @@
                     <img src="../Imagenes/Logo+.svg" alt="ScootCoin" width="100" height="50">
                 </a>
             </div>
-            <form role="search">
-                <input type="search" placeholder="Buscar un producto...">
-            </form>
             <div class="carrazo">
                 <a href="../pages/login.html"><img src="../Imagenes/person_39dp_000000_FILL0_wght400_GRAD0_opsz40.svg" alt="Login"></a>
                 <a href="../pages/carrito.html"><img src="../Imagenes/shopping_cart_39dp_000000_FILL0_wght400_GRAD0_opsz40.svg" alt="Carrito"></a>
             </div>
         </header>
-        
-        <nav>
-            <a href="../index.html">Inicio</a>
-            <a href="../pages/about-us.html">About us</a>
-            <a href="../pages/accesorios.html">Accesorios</a>
-            <a href="../pages/manillares.html">Manillares</a>
-            <a href="../pages/recambios.html">Recambios</a>
-            <a href="../pages/Scooter-completo.html">Scooter completo</a>
-            <a href="../pages/tablas.html">Tablas</a>
-        </nav>
-
     </div>
+
     <main>
 
-    <form action="#" method="get">
-    <section style="align-items: center;">
-    <h1>Regístrate</h1>
-    <div>
-        <img src="../Imagenes/Vector.svg" alt="Imagen de login">
-    </div>
-    <!--El patrón requiere que la longitud este entre 5 y 50 caracteres, exige caracteres que no coincidad con @, require @, exige el caracter ., y la extensión debe de tener solamente letras, mínimo 2 -->
-    
-    <label><br> 
-        <input id="user" type="email" placeholder="Ej: usuario@gmail.com" minlength="5" maxlength="50" pattern="[^@]+@[^@]+\.[a-zA-Z]{2,}" required>
-    </label><br><br>
-    
-    <!--El patrón requiere que la longitud mínima sea 6 caracteres-->
-    
-    <label>
-        <input id="pass" type="password" placeholder="Password" pattern=".{6,}" required>
-    </label><br><br>
-    
-    <label>
-        <input type="button" value="Iniciar sesión" onclick="login()">
-    </label>
-    
-    </section>
-    </form>
+        <form action="../procesar.php" method="post">
+            <section style="align-items: center;">
+                <h1>Regístrate</h1>
+                <div>
+                    <img src="../Imagenes/Vector.svg" alt="Imagen de login">
+                </div>
+
+                <!-- Longitud entre 5 y 50, sin @ antes ni después, punto y dominio de al menos 2 letras -->
+                <label><br>
+                    <input id="user" name="user" type="email" placeholder="Ej: usuario@gmail.com" minlength="5" maxlength="50" pattern="[^@]+@[^@]+\.[a-zA-Z]{2,}" required>
+                </label><br><br>
+
+                <!-- Longitud mínima de 6 caracteres -->
+                <label>
+                    <input id="pass" name="pass" type="password" placeholder="Password" pattern=".{6,}" required>
+                </label><br><br>
+
+                <label>
+                    <input type="submit" value="Iniciar sesión">
+                </label>
+            </section>
+        </form>
     </main>
-    <script src="../JS/server.js"></script>
 </body>
 </html>

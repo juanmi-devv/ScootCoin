@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            max-width: 720px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            line-height: 1.5;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            gap: 1rem;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        fieldset {
+            border: 1px solid #bbb;
+            border-radius: 6px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+        legend {
+            font-weight: 700;
+            padding: 0 0.4rem;
+        }
+        .campo {
+            margin-bottom: 0.9rem;
+        }
+        .campo > label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .opcion {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 0.35rem;
+        }
+
+        button[type="submit"] {
+            padding: 0.65rem 1.4rem;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+    <nav aria-label="Menú principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="inscripcion.html" target="_blank" rel="noopener">Contacto</a></li>
+      </ul>
+    </nav>
+        <h1>Formulario de contacto</h1>
+    </header>
+
+  <main>
+    <form action="../procesar_contacto.php" method="post">
+      <fieldset>
+        <legend>Datos de contacto</legend>
+
+        <div class="campo">
+          <label for="nombre">Nombre y apellidos</label>
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            placeholder="Ej. Javier Martín Ruiz"
+            minlength="3"
+            required
+          />
+        </div>
+
+        <div class="campo">
+          <label for="email">Correo electrónico</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Ej. javier.martin@ejemplo.com"
+            required
+          />
+        </div>
+
+        <div class="campo">
+          <label for="telefono">Teléfono</label>
+          <input
+            type="tel"
+            id="telefono"
+            name="telefono"
+            placeholder="Ej. 612345678"
+            pattern="^[6789][0-9]{8}$"
+            title="Introduce un teléfono español de 9 dígitos"
+            required
+          />
+        </div>
+
+        <div class="campo">
+          <label for="codigo_postal">Código postal</label>
+          <input
+            type="text"
+            id="codigo_postal"
+            name="codigo_postal"
+            placeholder="Ej. 41001"
+            pattern="^(0[1-9]|[1-4][0-9]|5[0-2])[0-9]{3}$"
+            title="Introduce un código postal español de 5 dígitos (01000 a 52999)"
+          />
+        </div>
+        </fieldset>
+
+        <fieldset>
+        <legend>Motivo y mensaje</legend>
+
+        <div class="campo">
+          <label for="motivo">Motivo de consulta</label>
+          <select id="motivo" name="motivo" required>
+            <option value="">Selecciona un motivo</option>
+            <option value="informacion">Información general</option>
+            <option value="presupuesto">Solicitar presupuesto</option>
+            <option value="soporte">Soporte técnico</option>
+            <option value="reclamacion">Sugerencia o reclamación</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="fecha_preferida">Fecha preferida de respuesta</label>
+          <input
+            type="date"
+            id="fecha_preferida"
+            name="fecha_preferida"
+            min="2026-01-01"
+            max="2027-12-31"
+            required
+          />
+        </div>
+
+        <div class="campo">
+          <label for="franja_horas">Horas de margen para responder (días)</label>
+          <input
+            type="number"
+            id="franja_horas"
+            name="franja_horas"
+            placeholder="Ej. 2"
+            min="1"
+            max="30"
+            required
+          />
+        </div>
+
+        <div class="campo">
+          <span>Canal preferido de respuesta</span>
+          <div class="opcion">
+            <input type="radio" id="canal_email" name="canal" value="email" required />
+            <label for="canal_email">Correo electrónico</label>
+          </div>
+          <div class="opcion">
+            <input type="radio" id="canal_telefono" name="canal" value="telefono" />
+            <label for="canal_telefono">Llamada telefónica</label>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="mensaje">Mensaje</label>
+          <textarea
+            id="mensaje"
+            name="mensaje"
+            rows="5"
+            placeholder="Ej. Escribe aquí tu consulta con los detalles necesarios..."
+            minlength="10"
+            required
+          ></textarea>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Privacidad</legend>
+        <div class="opcion">
+          <input type="checkbox" id="acepta_privacidad" name="acepta_privacidad" value="acepto" required />
+          <label for="acepta_privacidad">He leído y acepto la política de privacidad para gestionar mi consulta</label>
+        </div>
+      </fieldset>
+
+      <button type="submit">Enviar mensaje</button>
+    </form>
+  </main>
+
+</body>
+</html>

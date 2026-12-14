@@ -1,0 +1,5 @@
+Cosas pendientes todavia:
+
+1. En el header tengo que coger un enlace y crear un desplegable o hacerlo en otra parte de la pagina que pegue.
+2. Realizar la validacion del formulario en php
+3. 
