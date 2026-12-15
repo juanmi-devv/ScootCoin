@@ -8,6 +8,7 @@ body {
 
 .contenedor-fijo {
     position: fixed;
+    /*o sticky*/
     top: 0;
     left: 0;
     width: 100%;

@@ -3,7 +3,8 @@ body {
     margin: 0;
     padding: 0;
     background-color: #f4f4f4;
-    padding-top: 160px;
+    padding-top: 100px;
+    padding-bottom: 60px;
 }
 
 .contenedor-fijo {
@@ -23,22 +24,22 @@ header {
     padding: 10px 40px;
     background-color: #ffffff;
     /* Se adapta al espacio de la pantalla */
-    flex-wrap: wrap; 
-    gap: 15px; 
+    flex-wrap: wrap;
+    gap: 15px;
 }
 
 .top-header {
     flex: 0 0 auto;
 }
 
-form {
+header form {
     flex: 1;
     display: flex;
     justify-content: center;
     min-width: 250px;
 }
 
-form input {
+header form input {
     width: 100%;
     max-width: 500px;
     padding: 8px 15px;
@@ -49,7 +50,7 @@ form input {
     transition: 0.3s;
 }
 
-form input:focus { /*al pulsar en la barra de búsqueda se cambia el color del borde siendo fondo blanco pero creando un sombreado*/
+header form input:focus { /*al pulsar en la barra de búsqueda se cambia el color del borde siendo fondo blanco pero creando un sombreado*/
     background-color: #fff;
     border-color: aqua;
     box-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
@@ -78,7 +79,7 @@ nav {
     align-items: center;
     background-color: #ffffff;
     border-top: 1px solid #f0f0f0;
-    
+
     flex-wrap: wrap;
     height: auto;
     min-height: 40px;
@@ -86,7 +87,7 @@ nav {
 }
 
 nav a {
-    color: #333333; 
+    color: #333333;
     text-decoration: none;
     margin: 5px 15px;
     font-size: 14px;
@@ -102,4 +103,91 @@ nav a:hover {
 
 main {
     text-align: center;
+    padding-bottom: 40px;
+}
+
+.form-login {
+    display: flex;
+    justify-content: center;
+    padding: 0 20px;
+}
+
+.form-login section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    max-width: 360px;
+}
+
+.form-login h1 {
+    margin: 0;
+}
+
+.form-login label {
+    width: 100%;
+}
+
+.form-login input[type="email"],
+.form-login input[type="password"] {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    background-color: #f0f8ff;
+    outline: none;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+.form-login input[type="email"]:focus,
+.form-login input[type="password"]:focus {
+    background-color: #fff;
+    border-color: aqua;
+    box-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
+}
+
+.btn-login {
+    padding: 10px 26px;
+    margin-top: 6px;
+    border: none;
+    border-radius: 20px;
+    background-color: #333333;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.btn-login:hover {
+    background-color: #0077cc;
+    transform: translateY(-1px);
+}
+
+.registro-enlace {
+    margin-top: 18px;
+    margin-bottom: 24px;
+}
+
+.registro-enlace p {
+    margin: 0 0 8px;
+    color: #555555;
+    font-size: 14px;
+}
+
+.registro-enlace a {
+    display: inline-block;
+    color: #0077cc;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.registro-enlace a:hover {
+    background-color: rgba(0, 119, 204, 0.1);
+    color: #005599;
+    text-decoration: underline;
 }

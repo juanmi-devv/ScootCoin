@@ -4,15 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
-    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="icon" href="../Imagenes/favicon.png">
+    <link rel="stylesheet" href="../CSS/login.css">
 </head>
 <body>
 
-    <div class="contenedor-fijo">  
+    <div class="contenedor-fijo">
         <header>
             <div class="top-header">
                 <a href="../index.html">
-                    <img src="../Imagenes/Logo+.svg" alt="ScootCoin" width="100" height="50">
+                    <img src="../Imagenes/gemini-svg (1).svg" alt="ScootCoin" width="100" height="50">
                 </a>
             </div>
             <div class="carrazo">
@@ -23,27 +24,29 @@
     </div>
 
     <main>
-
-        <form action="../procesar.php" method="post">
-            <section style="align-items: center;">
-                <h1>Regístrate</h1>
+        <form action="../procesar.php" method="post" class="form-login">
+            <section>
+                <h1>Inicio de sesión</h1>
                 <div>
                     <img src="../Imagenes/Vector.svg" alt="Imagen de login">
                 </div>
 
                 <!-- Longitud entre 5 y 50, sin @ antes ni después, punto y dominio de al menos 2 letras -->
-                <label><br>
+                <label>
                     <input id="user" name="user" type="email" placeholder="Ej: usuario@gmail.com" minlength="5" maxlength="50" pattern="[^@]+@[^@]+\.[a-zA-Z]{2,}" required>
-                </label><br><br>
+                </label>
 
                 <!-- Longitud mínima de 6 caracteres -->
                 <label>
                     <input id="pass" name="pass" type="password" placeholder="Password" pattern=".{6,}" required>
-                </label><br><br>
-
-                <label>
-                    <input type="submit" value="Iniciar sesión">
                 </label>
+
+                <input type="submit" value="Iniciar sesión" class="btn-login">
+
+                <div class="registro-enlace">
+                    <p>O registrarse si aún no lo está</p>
+                    <a href="contacto.html">Darse de alta</a>
+                </div>
             </section>
         </form>
     </main>
