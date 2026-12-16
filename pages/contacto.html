@@ -1,212 +1,200 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../Imagenes/favicon.png">
     <title>Contacto</title>
-    <style>
-        body {
-            font-family: system-ui, -apple-system, sans-serif;
-            max-width: 720px;
-            margin: 2rem auto;
-            padding: 0 1rem;
-            line-height: 1.5;
-        }
-        nav ul {
-            list-style: none;
-            padding: 0;
-            display: flex;
-            gap: 1rem;
-            border-bottom: 1px solid #ccc;
-            padding-bottom: 0.75rem;
-            margin-bottom: 1.5rem;
-        }
-        fieldset {
-            border: 1px solid #bbb;
-            border-radius: 6px;
-            padding: 1rem 1.25rem;
-            margin-bottom: 1.25rem;
-        }
-        legend {
-            font-weight: 700;
-            padding: 0 0.4rem;
-        }
-        .campo {
-            margin-bottom: 0.9rem;
-        }
-        .campo > label {
-            display: block;
-            font-weight: 600;
-            margin-bottom: 0.25rem;
-        }
-        input[type="text"],
-        input[type="email"],
-        input[type="tel"],
-        input[type="date"],
-        input[type="number"],
-        select,
-        textarea {
-            width: 100%;
-            box-sizing: border-box;
-            padding: 0.5rem;
-            font-size: 1rem;
-        }
-
-        .opcion {
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-            margin-bottom: 0.35rem;
-        }
-
-        button[type="submit"] {
-            padding: 0.65rem 1.4rem;
-            font-size: 1rem;
-            cursor: pointer;
-        }
-    </style>
+    <link rel="stylesheet" href="../CSS/contacto.css">
 </head>
 <body>
-    <header>
-    <nav aria-label="Menú principal">
-      <ul>
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="inscripcion.html" target="_blank" rel="noopener">Contacto</a></li>
-      </ul>
-    </nav>
-        <h1>Formulario de contacto</h1>
-    </header>
+    <div class="contenedor-fijo">
+        <header>
+            <div class="top-header">
+                <a href="../index.html">
+                    <img src="../Imagenes/gemini-svg (1).svg" alt="ScootCoin" width="100" height="50">
+                </a>
+            </div>
+            <div class="carrazo">
+                <a href="../pages/login.html" aria-label="Iniciar sesión">
+                    <img src="../Imagenes/person_39dp_000000_FILL0_wght400_GRAD0_opsz40.svg" alt="Login">
+                </a>
+                <a href="../pages/carrito.html" aria-label="Carrito de compra">
+                    <img src="../Imagenes/shopping_cart_39dp_000000_FILL0_wght400_GRAD0_opsz40.svg" alt="Carrito">
+                </a>
+            </div>
+        </header>
+    </div>
 
-  <main>
-    <form action="../procesar_contacto.php" method="post">
-      <fieldset>
-        <legend>Datos de contacto</legend>
+    <main>
+        <h1>Formulario de alta</h1>
+        <form action="../procesar_inscripcion.php" method="post">
+            <fieldset>
+                <legend>Datos personales y credenciales de acceso</legend>
 
-        <div class="campo">
-          <label for="nombre">Nombre y apellidos</label>
-          <input
-            type="text"
-            id="nombre"
-            name="nombre"
-            placeholder="Ej. Javier Martín Ruiz"
-            minlength="3"
-            required
-          />
-        </div>
+                <div class="campo">
+                    <label for="nombre">Nombre y apellidos</label>
+                    <input
+                        type="text"
+                        id="nombre"
+                        name="nombre"
+                        placeholder="Ej. Javier Martín Ruiz"
+                        minlength="3"
+                        required
+                    />
+                </div>
 
-        <div class="campo">
-          <label for="email">Correo electrónico</label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            placeholder="Ej. javier.martin@ejemplo.com"
-            required
-          />
-        </div>
+                <div class="campo">
+                    <label for="usuario">Nombre de usuario</label>
+                    <input
+                        type="text"
+                        id="usuario"
+                        name="usuario"
+                        placeholder="Ej. javi_tailwhip99"
+                        minlength="3"
+                        pattern="^[a-zA-Z0-9._-]{3,20}$"
+                        title="Entre 3 y 20 caracteres: letras, números, punto, guion o guion bajo"
+                        required
+                    />
+                </div>
 
-        <div class="campo">
-          <label for="telefono">Teléfono</label>
-          <input
-            type="tel"
-            id="telefono"
-            name="telefono"
-            placeholder="Ej. 612345678"
-            pattern="^[6789][0-9]{8}$"
-            title="Introduce un teléfono español de 9 dígitos"
-            required
-          />
-        </div>
+                <div class="campo">
+                    <label for="email">Correo electrónico</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Ej. javier.martin@ejemplo.com"
+                        required
+                    />
+                </div>
 
-        <div class="campo">
-          <label for="codigo_postal">Código postal</label>
-          <input
-            type="text"
-            id="codigo_postal"
-            name="codigo_postal"
-            placeholder="Ej. 41001"
-            pattern="^(0[1-9]|[1-4][0-9]|5[0-2])[0-9]{3}$"
-            title="Introduce un código postal español de 5 dígitos (01000 a 52999)"
-          />
-        </div>
-        </fieldset>
+                <div class="campo">
+                    <label for="password">Contraseña</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Mínimo 8 caracteres"
+                        minlength="8"
+                        pattern="^(?=.*[A-Za-z])(?=.*\d).{8,}$"
+                        title="Mínimo 8 caracteres, incluyendo al menos una letra y un número"
+                        required
+                    />
+                </div>
 
-        <fieldset>
-        <legend>Motivo y mensaje</legend>
+                <div class="campo">
+                    <label for="fecha_nacimiento">Fecha de nacimiento</label>
+                    <input
+                        type="date"
+                        id="fecha_nacimiento"
+                        name="fecha_nacimiento"
+                        min="1926-01-01"
+                        max="2020-12-31"
+                        required
+                    />
+                </div>
+            </fieldset>
 
-        <div class="campo">
-          <label for="motivo">Motivo de consulta</label>
-          <select id="motivo" name="motivo" required>
-            <option value="">Selecciona un motivo</option>
-            <option value="informacion">Información general</option>
-            <option value="presupuesto">Solicitar presupuesto</option>
-            <option value="soporte">Soporte técnico</option>
-            <option value="reclamacion">Sugerencia o reclamación</option>
-          </select>
-        </div>
+            <fieldset>
+                <legend>Dirección de envío y perfil de scooter freestyle</legend>
 
-        <div class="campo">
-          <label for="fecha_preferida">Fecha preferida de respuesta</label>
-          <input
-            type="date"
-            id="fecha_preferida"
-            name="fecha_preferida"
-            min="2026-01-01"
-            max="2027-12-31"
-            required
-          />
-        </div>
+                <div class="campo">
+                    <label for="telefono">Teléfono de contacto</label>
+                    <input
+                        type="tel"
+                        id="telefono"
+                        name="telefono"
+                        placeholder="Ej. 612345678"
+                        pattern="^[6789][0-9]{8}$"
+                        title="Introduce un teléfono español de 9 dígitos"
+                        required
+                    />
+                </div>
 
-        <div class="campo">
-          <label for="franja_horas">Horas de margen para responder (días)</label>
-          <input
-            type="number"
-            id="franja_horas"
-            name="franja_horas"
-            placeholder="Ej. 2"
-            min="1"
-            max="30"
-            required
-          />
-        </div>
+                <div class="campo">
+                    <label for="codigo_postal">Código postal de envío</label>
+                    <input
+                        type="text"
+                        id="codigo_postal"
+                        name="codigo_postal"
+                        placeholder="Ej. 41001"
+                        pattern="^(0[1-9]|[1-4][0-9]|5[0-2])[0-9]{3}$"
+                        title="Introduce un código postal español de 5 dígitos (01000 a 52999)"
+                        required
+                    />
+                </div>
 
-        <div class="campo">
-          <span>Canal preferido de respuesta</span>
-          <div class="opcion">
-            <input type="radio" id="canal_email" name="canal" value="email" required />
-            <label for="canal_email">Correo electrónico</label>
-          </div>
-          <div class="opcion">
-            <input type="radio" id="canal_telefono" name="canal" value="telefono" />
-            <label for="canal_telefono">Llamada telefónica</label>
-          </div>
-        </div>
+                <div class="campo">
+                    <label for="modalidad">Modalidad</label>
+                    <select id="modalidad" name="modalidad" required>
+                        <option value="">Seleccione su modalidad</option>
+                        <option value="street">Street (calle, barandillas...)</option>
+                        <option value="park">Park (skatepark, rampas...)</option>
+                        <option value="hibrido">Híbrido (street y park)</option>
+                    </select>
+                </div>
 
-        <div class="campo">
-          <label for="mensaje">Mensaje</label>
-          <textarea
-            id="mensaje"
-            name="mensaje"
-            rows="5"
-            placeholder="Ej. Escribe aquí tu consulta con los detalles necesarios..."
-            minlength="10"
-            required
-          ></textarea>
-        </div>
-      </fieldset>
+                <div class="campo">
+                    <label for="altura_cm">Altura del rider (cm)</label>
+                    <input
+                        type="number"
+                        id="altura_cm"
+                        name="altura_cm"
+                        placeholder="Ej. 175"
+                        min="90"
+                        max="230"
+                        required
+                    />
+                </div>
 
-      <fieldset>
-        <legend>Privacidad</legend>
-        <div class="opcion">
-          <input type="checkbox" id="acepta_privacidad" name="acepta_privacidad" value="acepto" required />
-          <label for="acepta_privacidad">He leído y acepto la política de privacidad para gestionar mi consulta</label>
-        </div>
-      </fieldset>
+                <div class="campo" role="group" aria-labelledby="label-nivel">
+                    <span id="label-nivel" class="etiqueta-grupo">Nivel de experiencia</span>
+                    <div class="opcion">
+                        <input type="radio" id="nivel_iniciacion" name="nivel" value="iniciacion" required />
+                        <label for="nivel_iniciacion">Iniciación</label>
+                    </div>
+                    <div class="opcion">
+                        <input type="radio" id="nivel_intermedio" name="nivel" value="intermedio" />
+                        <label for="nivel_intermedio">Intermedio</label>
+                    </div>
+                    <div class="opcion">
+                        <input type="radio" id="nivel_avanzado" name="nivel" value="avanzado" />
+                        <label for="nivel_avanzado">Avanzado</label>
+                    </div>
+                </div>
 
-      <button type="submit">Enviar mensaje</button>
-    </form>
-  </main>
+                <div class="campo">
+                    <label for="setup_actual">Preferencias de piezas que le gustaría obtener</label>
+                    <textarea
+                        id="setup_actual"
+                        name="setup_actual"
+                        rows="4"
+                        placeholder="Ej. Base de 5.5 pulgadas, manillar en T de cromoly, ruedas de 110 mm..."
+                        minlength="10"
+                        required
+                    ></textarea>
+                </div>
+            </fieldset>
 
+            <fieldset>
+                <legend>Preferencias y privacidad</legend>
+
+                <div class="opcion">
+                    <input type="checkbox" id="novedades_drops" name="novedades_drops" value="si" />
+                    <label for="novedades_drops">Quiero recibir avisos, ofertas y quedadas de scooter que se hagan</label>
+                </div>
+
+                <div class="opcion">
+                    <input type="checkbox" id="acepta_privacidad" name="acepta_privacidad" value="acepto" required />
+                    <label for="acepta_privacidad">He leído y acepto la política de privacidad para crear mi cuenta</label>
+                </div>
+            </fieldset>
+            
+            <div class="contenedor-boton">
+                <button type="submit">Crear cuenta</button>
+            </div>
+        </form>
+    </main>
 </body>
 </html>

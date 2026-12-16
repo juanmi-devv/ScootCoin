@@ -8,57 +8,73 @@
     <link rel="stylesheet" href="../CSS/recambios.css">
 </head>
 <body>
-    <div class="contenedor-fijo">  
+    <div class="contenedor-fijo">
         <header>
-            <div class="top-header">
-                <a href="../index.html">
-                    <img src="../Imagenes/gemini-svg (1).svg" alt="ScootCoin" width="100" height="50">
-                </a>
-            </div>
+            <!-- Logo + nombre del sitio (enlazan a inicio) -->
+            <a class="logo" href="../index.html">
+                <img src="../Imagenes/gemini-svg (1).svg" alt="Logotipo de ScootCoin">
+                <span class="nombre-sitio">ScootCoin</span>
+            </a>
+
+            <!-- Menú principal en la misma línea que el logo -->
+            <nav aria-label="Principal">
+                <ul>
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="about-us.html">About us</a></li>
+                    <li class="submenu">
+                        <a href="accesorios.html">Accesorios</a>
+                        <ul>
+                            <li><a href="manillares.html">Manillares</a></li>
+                            <li><a href="recambios.html" aria-current="page">Recambios</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+
             <form role="search">
-                <input type="search" placeholder="Buscar un producto...">
+                <input type="search" placeholder="Buscar un producto..." aria-label="Buscar un producto">
             </form>
+
             <div class="carrazo">
-                <a href="../pages/login.html"><img src="../Imagenes/person_39dp_000000_FILL0_wght400_GRAD0_opsz40.svg" alt="Login"></a>
-                <a href="../pages/carrito.html"><img src="../Imagenes/shopping_cart_39dp_000000_FILL0_wght400_GRAD0_opsz40.svg" alt="Carrito"></a>
+                <a href="login.html"><img src="../Imagenes/person_39dp_000000_FILL0_wght400_GRAD0_opsz40.svg" alt="Login"></a>
+                <a href="carrito.html"><img src="../Imagenes/shopping_cart_39dp_000000_FILL0_wght400_GRAD0_opsz40.svg" alt="Carrito"></a>
             </div>
         </header>
-        <nav>
-            <a href="../index.html">Inicio</a>
-            <a href="../pages/about-us.html">About us</a>
-            <a href="../pages/accesorios.html">Accesorios</a>
-            <a href="../pages/manillares.html">Manillares</a>
-            <a href="../pages/recambios.html">Recambios</a>
-            <a href="../pages/Scooter-completo.html">Scooter completo</a>
-            <a href="../pages/tablas.html">Tablas</a>
-        </nav>
     </div>
     <main>
         <h1>Recambios</h1>
-        <section>
-            <h3>Ruedas</h3>
-            <img src="../Imagenes/ruedas.svg" alt="Foto ruedas">
-        </section>
-        <section>
-            <h3>Lijas</h3>
-            <img src="../Imagenes/lijas.svg" alt="Lijas">
-        </section>
-        <section>
-            <h3>Puños</h3>
-            <img src="../Imagenes/puños.svg" alt="Puños">
-        </section>
-        <section>
-            <h3>Clamp</h3>
-            <img src="../Imagenes/clamp.svg" alt="foto de abrazadera manillar">
-        </section>
-        <section>
-            <h3>Horquillas</h3>
-            <img src="../Imagenes/horquillas.svg" alt="foto horquilla">
-        </section>
-        <section>
-            <h3>Direcciones</h3>
-            <img src="../Imagenes/direcciones.svg" alt="direcciones">
-        </section>
+        <figure tabindex="0">
+            <figcaption>Ruedas</figcaption>
+            <img src="../Imagenes/ruedas.svg" alt="Rueda de patinete eléctrico con neumático y llanta">
+        </figure>
+        <figure tabindex="0">
+            <figcaption>Lijas</figcaption>
+            <img src="../Imagenes/lijas.svg" alt="Lija antideslizante para la tabla del patinete">
+        </figure>
+        <figure tabindex="0">
+            <figcaption>Puños</figcaption>
+            <img src="../Imagenes/puños.svg" alt="Par de puños de goma para el manillar del patinete">
+        </figure>
+        <figure tabindex="0">
+            <figcaption>Clamp</figcaption>
+            <img src="../Imagenes/clamp.svg" alt="Abrazadera (clamp) que sujeta el manillar a la horquilla">
+        </figure>
+        <figure tabindex="0">
+            <figcaption>Horquillas</figcaption>
+            <img src="../Imagenes/horquillas.svg" alt="Horquilla delantera donde se monta la rueda del patinete">
+        </figure>
+        <figure tabindex="0">
+            <figcaption>Direcciones</figcaption>
+            <img src="../Imagenes/direcciones.svg" alt="Juego de dirección con rodamientos para el patinete">
+        </figure>
+        <figure tabindex="0">
+            <figcaption>Casco</figcaption>
+            <img src="../Imagenes/casco1.svg" alt="Casco de protección para patinete">
+        </figure>
+        <figure tabindex="0">
+            <figcaption>Tabla</figcaption>
+            <img src="../Imagenes/tabla1.svg" alt="Tabla (plataforma) del patinete donde se apoyan los pies">
+        </figure>
     </main>
 </body>
 </html>

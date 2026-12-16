@@ -3,45 +3,61 @@ body {
     margin: 0;
     padding: 0;
     background-color: #f4f4f4;
-    padding-top: 160px;
     text-align: center;
 }
 
+/* ---------- Cabecera fija ---------- */
 .contenedor-fijo {
-    position: fixed;
+    position: sticky; /* se queda arriba al hacer scroll y ocupa su propio espacio */
     top: 0;
-    left: 0;
-    width: 100%;
     z-index: 1000;
     background-color: #ffffff;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
 }
 
+/* Una sola línea con Flexbox: logo + nombre | menú | buscador | iconos */
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
     padding: 10px 40px;
     background-color: #ffffff;
-    /* Se adapta al espacio de la pantalla */
-    flex-wrap: wrap; 
-    gap: 15px; 
 }
 
-.top-header {
-    flex: 0 0 auto;
-}
-
-form {
-    flex: 1; /*flexible para llenar el espacio*/
+/* Logo + nombre del sitio */
+.logo {
     display: flex;
-    justify-content: center;
-    min-width: 250px;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 auto;
+    text-decoration: none;
 }
 
-form input {
+.logo img {
+    display: block; /* quita el hueco que deja una imagen en línea */
+    width: 60px;
+    height: 60px;
+}
+
+.nombre-sitio {
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #1e3a8a;
+}
+
+/* Buscador */
+header form {
+    flex: 0 1 220px;
+    display: flex;
+    min-width: 0;
+    margin: 0;
+}
+
+header form input {
     width: 100%;
-    max-width: 500px;
     padding: 8px 15px;
     border: 1px solid #ddd;
     border-radius: 20px;
@@ -50,7 +66,8 @@ form input {
     transition: 0.3s;
 }
 
-form input:focus { /*al pulsar en la barra de búsqueda se cambia el color del borde siendo fondo blanco pero creando un sombreado*/
+/* Al enfocar la búsqueda: fondo blanco y borde aqua con sombreado */
+header form input:focus {
     background-color: #fff;
     border-color: aqua;
     box-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
@@ -60,10 +77,15 @@ form input:focus { /*al pulsar en la barra de búsqueda se cambia el color del b
     display: flex;
     align-items: center;
     gap: 20px;
-    flex-shrink: 0; /*no se encoje*/
+    flex-shrink: 0;
+}
+
+.carrazo a {
+    display: block;
 }
 
 .carrazo img {
+    display: block;
     width: 30px;
     cursor: pointer;
     transition: transform 0.2s;
@@ -73,42 +95,92 @@ form input:focus { /*al pulsar en la barra de búsqueda se cambia el color del b
     transform: scale(1.1);
 }
 
+/* ---------- Menú ---------- */
 nav {
+    flex: 1; /* ocupa el espacio libre entre el logo y el buscador */
+}
+
+nav ul {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #ffffff;
-    /* Líneas suaves para separar el menú*/
-    border-top: 1px solid #f0f0f0;
-    
     flex-wrap: wrap;
-    height: auto;
-    min-height: 40px;
-    padding: 10px 0;
+    gap: 5px 10px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
 nav a {
-    color: #333333; 
+    display: block;
+    padding: 8px 14px;
+    border-radius: 6px;
+    color: #333333;
     text-decoration: none;
-    margin: 5px 15px;
     font-size: 14px;
     text-transform: uppercase;
     font-weight: 700;
     white-space: nowrap;
-    transition: color 0.3s;
+    transition: background-color 0.3s;
 }
 
-nav a:hover {
-    color: aqua;
+/* Cambia el fondo con el ratón y con el teclado */
+nav a:hover,
+nav a:focus-visible {
+    background-color: #ccfbff; /* aqua suave */
 }
+
+nav a:focus-visible {
+    outline: 2px solid #1e3a8a;
+    outline-offset: 2px;
+}
+
+/* Página actual */
+.submenu:has(a[aria-current="page"]) > a {
+    background-color: aqua;
+    color: #0f172a;
+}
+
+/* ---------- Submenú desplegable ---------- */
+.submenu {
+    position: relative; /* el desplegable se coloca respecto a este elemento */
+}
+
+.submenu > a::after {
+    content: " \25BE"; /* flechita ▾ */
+}
+
+.submenu ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 10;
+    min-width: 170px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 6px;
+    background-color: #ffffff;
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+}
+
+/* Se muestra con el ratón y al navegar con el teclado */
+.submenu:hover ul,
+.submenu:focus-within ul {
+    display: flex;
+}
+
 
 main {
     max-width: 1200px;
     margin: 0 auto;
     padding: 40px 20px;
     display: grid;
-    /* Crea columnas 3 columnas del mismo tamaño*/
-    grid-template-columns: repeat(3, 1fr); 
+    /* Crea 4 columnas del mismo tamaño*/
+    grid-template-columns: repeat(4, 1fr); 
     gap: 30px;
 }
 
@@ -121,7 +193,8 @@ main h1 {
     letter-spacing: 2px;
 }
 
-main section {
+main figure {
+    margin: 0; /* quita el margen por defecto de figure para que se vea igual */
     background-color: #ffffff;
     border-radius: 20px;
     padding: 30px 20px;
@@ -137,27 +210,29 @@ main section {
     cursor: pointer;
 }
 
-main section:hover {
+main figure:hover,
+main figure:focus-visible {
     transform: translateY(-10px); /* La tarjeta flota hacia arriba */
     background-color: #f0fbff;
     border-color: aqua;
     box-shadow: 0 15px 30px rgba(0, 255, 255, 0.2);
 }
 
-main section h3 {
-    margin-top: 0;
+main figure figcaption {
+    margin: 0;
     font-size: 1.5rem;
     color: #333;
     font-weight: 700;
     text-transform: uppercase;
 }
 
-main section:hover h3 {
+main figure:hover figcaption,
+main figure:focus-visible figcaption {
     color: #00bcd4; /* Cambia el color del texto al hacer hover */
 }
 
 
-main section img {
+main figure img {
     width: 100%;
     max-width: 180px;
     height: 180px;
@@ -166,10 +241,9 @@ main section img {
     transition: transform 0.3s ease;
 }
 
-main section:hover img {
+main figure:hover img,
+main figure:focus-visible img {
     transform: scale(1.1);
 }
-
-
 
 

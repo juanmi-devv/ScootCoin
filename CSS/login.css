@@ -1,12 +1,12 @@
 body {
-    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    font-family: Arial, sans-serif;
     margin: 0;
-    padding: 0;
+    padding: 90px 15px 40px;
     background-color: #f4f4f4;
-    padding-top: 100px;
-    padding-bottom: 60px;
+    color: #111111;
 }
 
+/* --- Cabecera compartida --- */
 .contenedor-fijo {
     position: fixed;
     top: 0;
@@ -14,102 +14,42 @@ body {
     width: 100%;
     z-index: 1000;
     background-color: #ffffff;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    border-bottom: 1px solid #dddddd;
 }
 
 header {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 10px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 10px 40px;
-    background-color: #ffffff;
-    /* Se adapta al espacio de la pantalla */
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.top-header {
-    flex: 0 0 auto;
-}
-
-header form {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-    min-width: 250px;
-}
-
-header form input {
-    width: 100%;
-    max-width: 500px;
-    padding: 8px 15px;
-    border: 1px solid #ddd;
-    border-radius: 20px;
-    background-color: #f0f8ff;
-    outline: none;
-    transition: 0.3s;
-}
-
-header form input:focus { /*al pulsar en la barra de búsqueda se cambia el color del borde siendo fondo blanco pero creando un sombreado*/
-    background-color: #fff;
-    border-color: aqua;
-    box-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
 }
 
 .carrazo {
     display: flex;
-    align-items: center;
-    gap: 20px;
-    flex-shrink: 0;
+    gap: 12px;
 }
 
 .carrazo img {
-    width: 30px;
-    cursor: pointer;
-    transition: transform 0.2s;
+    width: 28px;
+    height: 28px;
 }
 
-.carrazo img:hover {
-    transform: scale(1.1);
-}
-
-nav {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: #ffffff;
-    border-top: 1px solid #f0f0f0;
-
-    flex-wrap: wrap;
-    height: auto;
-    min-height: 40px;
-    padding: 10px 0;
-}
-
-nav a {
-    color: #333333;
-    text-decoration: none;
-    margin: 5px 15px;
-    font-size: 14px;
-    text-transform: uppercase;
-    font-weight: 700;
-    white-space: nowrap;
-    transition: color 0.3s;
-}
-
-nav a:hover {
-    color: aqua;
-}
-
+/* --- Contenido de login --- */
 main {
+    max-width: 720px;
+    margin: 20px auto 0;
+    background-color: #ffffff;
+    padding: 25px 20px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
     text-align: center;
-    padding-bottom: 40px;
 }
 
 .form-login {
     display: flex;
     justify-content: center;
-    padding: 0 20px;
 }
 
 .form-login section {
@@ -123,6 +63,7 @@ main {
 
 .form-login h1 {
     margin: 0;
+    color: #111111;
 }
 
 .form-login label {
@@ -132,62 +73,53 @@ main {
 .form-login input[type="email"],
 .form-login input[type="password"] {
     width: 100%;
-    padding: 10px 15px;
-    border: 1px solid #ddd;
-    border-radius: 20px;
-    background-color: #f0f8ff;
-    outline: none;
+    padding: 10px 14px;
+    border: 1px solid #bbbbbb;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #111111;
+    font-size: 15px;
     box-sizing: border-box;
-    transition: 0.3s;
 }
 
 .form-login input[type="email"]:focus,
 .form-login input[type="password"]:focus {
-    background-color: #fff;
-    border-color: aqua;
-    box-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
+    outline: none;
+    border-color: #1d4ed8;
 }
 
 .btn-login {
-    padding: 10px 26px;
-    margin-top: 6px;
+    width: 100%;
+    padding: 10px 20px;
     border: none;
-    border-radius: 20px;
-    background-color: #333333;
+    border-radius: 6px;
+    background-color: #1d4ed8;
     color: #ffffff;
-    font-weight: 600;
+    font-size: 16px;
+    font-weight: bold;
     cursor: pointer;
-    transition: background-color 0.25s ease, transform 0.2s ease;
 }
 
 .btn-login:hover {
-    background-color: #0077cc;
-    transform: translateY(-1px);
+    background-color: #1e40af;
 }
 
 .registro-enlace {
-    margin-top: 18px;
-    margin-bottom: 24px;
+    margin-top: 10px;
 }
 
 .registro-enlace p {
-    margin: 0 0 8px;
-    color: #555555;
+    margin: 0 0 6px;
+    color: #444444;
     font-size: 14px;
 }
 
 .registro-enlace a {
-    display: inline-block;
-    color: #0077cc;
-    font-weight: 600;
+    color: #1d4ed8;
+    font-weight: bold;
     text-decoration: none;
-    padding: 6px 14px;
-    border-radius: 8px;
-    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .registro-enlace a:hover {
-    background-color: rgba(0, 119, 204, 0.1);
-    color: #005599;
     text-decoration: underline;
 }

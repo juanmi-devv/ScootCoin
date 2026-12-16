@@ -17,8 +17,12 @@
                 </a>
             </div>
             <div class="carrazo">
-                <a href="../pages/login.html"><img src="../Imagenes/person_39dp_000000_FILL0_wght400_GRAD0_opsz40.svg" alt="Login"></a>
-                <a href="../pages/carrito.html"><img src="../Imagenes/shopping_cart_39dp_000000_FILL0_wght400_GRAD0_opsz40.svg" alt="Carrito"></a>
+                <a href="../pages/login.html" aria-label="Iniciar sesión">
+                    <img src="../Imagenes/person_39dp_000000_FILL0_wght400_GRAD0_opsz40.svg" alt="Login">
+                </a>
+                <a href="../pages/carrito.html" aria-label="Carrito de compra">
+                    <img src="../Imagenes/shopping_cart_39dp_000000_FILL0_wght400_GRAD0_opsz40.svg" alt="Carrito">
+                </a>
             </div>
         </header>
     </div>
@@ -28,24 +32,22 @@
             <section>
                 <h1>Inicio de sesión</h1>
                 <div>
-                    <img src="../Imagenes/Vector.svg" alt="Imagen de login">
+                    <img src="../Imagenes/Vector.svg" alt="Imagen de login" width="80">
                 </div>
 
-                <!-- Longitud entre 5 y 50, sin @ antes ni después, punto y dominio de al menos 2 letras -->
                 <label>
                     <input id="user" name="user" type="email" placeholder="Ej: usuario@gmail.com" minlength="5" maxlength="50" pattern="[^@]+@[^@]+\.[a-zA-Z]{2,}" required>
                 </label>
 
-                <!-- Longitud mínima de 6 caracteres -->
                 <label>
-                    <input id="pass" name="pass" type="password" placeholder="Password" pattern=".{6,}" required>
+                    <input id="pass" name="pass" type="password" placeholder="Contraseña" pattern=".{6,}" required>
                 </label>
 
                 <input type="submit" value="Iniciar sesión" class="btn-login">
 
                 <div class="registro-enlace">
                     <p>O registrarse si aún no lo está</p>
-                    <a href="contacto.html">Darse de alta</a>
+                    <a href="contacto.html" target="_blank" rel="noopener">Darse de alta</a>
                 </div>
             </section>
         </form>

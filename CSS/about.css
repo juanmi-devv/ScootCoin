@@ -3,45 +3,60 @@ body {
     margin: 0;
     padding: 0;
     background-color: #f8f9fa;
-    padding-top: 160px; 
     color: #333;
 }
-
+/* ---------- Cabecera fija ---------- */
 .contenedor-fijo {
-    position: fixed;
+    position: sticky; /* se queda arriba al hacer scroll y ocupa su propio espacio */
     top: 0;
-    left: 0;
-    width: 100%;
     z-index: 1000;
     background-color: #ffffff;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
 }
 
+/* Una sola línea con Flexbox: logo + nombre | menú | buscador | iconos */
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
     padding: 10px 40px;
     background-color: #ffffff;
-    /* Se adapta al espacio de la pantalla */
-    flex-wrap: wrap; 
-    gap: 15px; 
 }
 
-.top-header {
-    flex: 0 0 auto; /* Mantiene el tamaño original.*/
-}
-
-form {
-    flex: 1;
+/* Logo + nombre del sitio */
+.logo {
     display: flex;
-    justify-content: center;
-    min-width: 250px;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 auto;
+    text-decoration: none;
 }
 
-form input {
+.logo img {
+    display: block; /* quita el hueco que deja una imagen en línea */
+    width: 60px;
+    height: 60px;
+}
+
+.nombre-sitio {
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #1e3a8a;
+}
+
+/* Buscador */
+header form {
+    flex: 0 1 220px;
+    display: flex;
+    min-width: 0;
+    margin: 0;
+}
+
+header form input {
     width: 100%;
-    max-width: 500px;
     padding: 8px 15px;
     border: 1px solid #ddd;
     border-radius: 20px;
@@ -50,20 +65,26 @@ form input {
     transition: 0.3s;
 }
 
-form input:focus { /*al pulsar en la barra de búsqueda se cambia el color del borde siendo fondo blanco pero creando un sombreado*/
+/* Al enfocar la búsqueda: fondo blanco y borde aqua con sombreado */
+header form input:focus {
     background-color: #fff;
     border-color: aqua;
     box-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
-} 
+}
 
 .carrazo {
     display: flex;
     align-items: center;
     gap: 20px;
-    flex-shrink: 0; /*no se encoje*/
+    flex-shrink: 0;
+}
+
+.carrazo a {
+    display: block;
 }
 
 .carrazo img {
+    display: block;
     width: 30px;
     cursor: pointer;
     transition: transform 0.2s;
@@ -73,33 +94,82 @@ form input:focus { /*al pulsar en la barra de búsqueda se cambia el color del b
     transform: scale(1.1);
 }
 
+/* ---------- Menú ---------- */
 nav {
+    flex: 1; /* ocupa el espacio libre entre el logo y el buscador */
+}
+
+nav ul {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #ffffff;
-    /* Líneas suaves para separar el menú*/
-    border-top: 1px solid #f0f0f0;  
     flex-wrap: wrap;
-    height: auto;
-    min-height: 40px;
-    padding: 10px 0;
+    gap: 5px 10px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
 nav a {
-    color: #333333; 
+    display: block;
+    padding: 8px 14px;
+    border-radius: 6px;
+    color: #333333;
     text-decoration: none;
-    margin: 5px 15px;
     font-size: 14px;
     text-transform: uppercase;
-    font-weight: 700; /* Letra más gruesa*/
-    white-space: nowrap; /*el texto no se divide en varias lineas*/
-    transition: color 0.3s;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background-color 0.3s;
 }
 
-/* Efecto al pasar el puntero */
-nav a:hover {
-    color: aqua;
+/* Cambia el fondo con el ratón y con el teclado */
+nav a:hover,
+nav a:focus-visible {
+    background-color: #ccfbff; /* aqua suave */
+}
+
+nav a:focus-visible {
+    outline: 2px solid #1e3a8a;
+    outline-offset: 2px;
+}
+
+/* Página actual */
+nav a[aria-current="page"] {
+    background-color: aqua;
+    color: #0f172a;
+}
+
+/* ---------- Submenú desplegable ---------- */
+.submenu {
+    position: relative; /* el desplegable se coloca respecto a este elemento */
+}
+
+.submenu > a::after {
+    content: " \25BE"; /* flechita ▾ */
+}
+
+.submenu ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 10;
+    min-width: 170px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 6px;
+    background-color: #ffffff;
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+}
+
+/* Se muestra con el ratón y al navegar con el teclado */
+.submenu:hover ul,
+.submenu:focus-within ul {
+    display: flex;
 }
 
 
@@ -152,4 +222,123 @@ main article h3 {
 
 main article p {
     margin-bottom: 20px; /* Espacio entre párrafos */
+}
+
+.fotos {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 40px;
+    padding: 0 20px;
+}
+
+.fotos img {
+    width: 300px;
+    max-width: 100%;   /* para que no se salga en móvil */
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.fotos img:hover {
+    transform: translateY(-5px);
+}
+
+/* ---------- Footer ---------- */
+footer {
+    background-color: #dbeafe; /* azul clarito, más oscuro que el blanco */
+    border-top: 1px solid #bfdbfe;
+    padding: 30px 0;
+    margin-top: 50px;
+    font-size: 0.9rem;
+    color: #334155;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-left {
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer-left h2,
+.footer-center h2 {
+    color: #1e3a8a;
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1rem;
+    letter-spacing: 1px;
+}
+
+.footer-left address {
+    font-style: normal;
+}
+
+.footer-left p {
+    margin: 5px 0;
+    line-height: 1.6;
+}
+
+.footer-left a,
+.footer-center a {
+    color: #334155;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-left a:hover,
+.footer-center a:hover {
+    color: #1d4ed8;
+}
+
+.footer-center {
+    flex: 1;
+    min-width: 250px;
+    text-align: center;
+}
+
+.footer-center ul {
+    list-style: none; /* quita los puntos de la lista */
+    margin: 0;
+    padding: 0;
+}
+
+.footer-center li {
+    margin: 8px 0;
+}
+
+.footer-right {
+    flex: 1;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.footer-right p {
+    margin: 5px 0;
+}
+
+.footer-right small {
+    display: block;
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: #1e3a8a;
+}
+
+.credits {
+    font-size: 0.85rem;
+    color: #475569;
 }

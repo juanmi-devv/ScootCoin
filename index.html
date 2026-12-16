@@ -1,68 +1,148 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ScootCoin - Inicio</title>
-    <link rel="icon" href="Imagenes/favicon.png">
-    <link rel="stylesheet" href="CSS/style.css">
-</head>
-<body>
-    <body>
+    <link rel="icon" href="Imagenes/favicon.png" />
+    <link rel="stylesheet" href="CSS/style.css" />
+  </head>
+  <body>
     <div class="contenedor-fijo">
-        <header>
-            <div class="top-header">
-                <a href="index.html">
-                    <img src="Imagenes/gemini-svg (1).svg" alt="ScootCoin" width="100" height="100">
-                </a>
-            </div>
-            <form role="search">
-                <input type="search" placeholder="Buscar un producto...">
-            </form>
-            <div class="carrazo">
-                <a href="pages/login.html" target="_blank" rel="noopener"><img src="Imagenes/person_39dp_000000_FILL0_wght400_GRAD0_opsz40.svg" alt="Login"></a>
-                <a href="pages/carrito.html"><img src="Imagenes/shopping_cart_39dp_000000_FILL0_wght400_GRAD0_opsz40.svg" alt="Carrito"></a>
-            </div>
-        </header>
+      <header>
+        <!-- Logo + nombre del sitio (enlazan a inicio) -->
+        <a class="logo" href="index.html">
+          <img src="Imagenes/gemini-svg (1).svg" alt="Logotipo de ScootCoin" />
+          <span class="nombre-sitio">ScootCoin</span>
+        </a>
 
-        <nav>
-            <a href="index.html">Inicio</a>
-            <a href="pages/about-us.html">About us</a>
-            <a href="pages/accesorios.html">Accesorios</a>
-            <a href="pages/manillares.html">Manillares</a>
-            <a href="pages/recambios.html">Recambios</a>
-            <a href="pages/Scooter-completo.html">Scooter completo</a>
+        <!-- Menú principal, ahora en la misma línea que el logo -->
+        <nav aria-label="Principal">
+          <ul>
+            <li><a href="index.html" aria-current="page">Inicio</a></li>
+            <li><a href="pages/about-us.html">About us</a></li>
+            <li class="submenu">
+              <a href="pages/accesorios.html">Accesorios</a>
+              <ul>
+                <li><a href="pages/manillares.html">Manillares</a></li>
+                <li><a href="pages/recambios.html">Recambios</a></li>
+              </ul>
+            </li>
+          </ul>
         </nav>
+
+        <form role="search">
+          <input
+            type="search"
+            placeholder="Buscar un producto..."
+            aria-label="Buscar un producto"
+          />
+        </form>
+
+        <div class="carrazo">
+          <a href="pages/login.html"
+            ><img
+              src="Imagenes/person_39dp_000000_FILL0_wght400_GRAD0_opsz40.svg"
+              alt="Login"
+          /></a>
+          <a href="pages/carrito.html"
+            ><img
+              src="Imagenes/shopping_cart_39dp_000000_FILL0_wght400_GRAD0_opsz40.svg"
+              alt="Carrito"
+          /></a>
+        </div>
+      </header>
     </div>
 
     <main>
-        <section>
-            <h4 style="color: #333; font-size: 1.5rem;">Recomendado para usted</h4>
-            <div class="fotos">
-                <img src="./Imagenes/imagen10.svg" alt="scooter" width="150">    
-                <img src="./Imagenes/imagen20.svg" alt="casco" width="150">
-                <img src="./Imagenes/imagen40.svg" alt="tabla" width="150">
-                <img src="./Imagenes/imagen30.svg" alt="globe" width="150">
-            </div>
-        </section>
+      <section>
+        <h2 class="titulo-seccion">Recomendado para usted</h2>
+        <div class="productos">
+          <article class="tarjeta">
+            <img
+              src="Imagenes/scooter1.svg"
+              alt="ETHIC Erawan V2 Scooter Freestyle"
+              width="300"
+              height="300"
+            />
+            <h3 class="tarjeta-nombre">
+              <span class="tarjeta-marca">ETHIC</span>
+              Erawan V2 Scooter Freestyle
+            </h3>
+          </article>
+          <article class="tarjeta">
+            <img
+              src="Imagenes/scooter2.svg"
+              alt="STRIKER Gravis Scooter"
+              width="300"
+              height="300"
+            />
+            <h3 class="tarjeta-nombre">
+              <span class="tarjeta-marca">STRIKER</span>
+              Gravis Scooter
+            </h3>
+          </article>
+          <article class="tarjeta">
+            <img
+              src="Imagenes/scooter3.svg"
+              alt="CORE CB1 Scooter Freestyle"
+              width="300"
+              height="300"
+            />
+            <h3 class="tarjeta-nombre">
+              <span class="tarjeta-marca">CORE</span>
+              CB1 Scooter Freestyle
+            </h3>
+          </article>
+          <article class="tarjeta">
+            <img
+              src="Imagenes/scooter4.svg"
+              alt="CORE CD1 Scooter Freestyle"
+              width="300"
+              height="300"
+            />
+            <h3 class="tarjeta-nombre">
+              <span class="tarjeta-marca">CORE</span>
+              CD1 Scooter Freestyle
+            </h3>
+          </article>
+        </div>
+      </section>
     </main>
 
-    <hr style="width: 80%; margin: 40px auto; border: 1px solid #ccc;">
-
     <footer>
-    <div class="footer-container">
-        
-        <address class="footer-left">
-            <h4>Datos de contacto</h4>
+      <div class="footer-container">
+        <div class="footer-left">
+          <h2>Datos de contacto</h2>
+          <address>
             <p><strong>Teléfono:</strong> +34 951 521 009</p>
-            <p><strong>Email:</strong> <a href="mailto:scootcoin@hotmail.com">scootcoin@hotmail.com</a></p>
+            <p>
+              <strong>Email:</strong>
+              <a href="mailto:scootcoin@hotmail.com">scootcoin@hotmail.com</a>
+            </p>
             <p><strong>Dirección:</strong> Por definir</p>
-        </address>
-        <div class="footer-right">
-            <p><small>&copy; 2025 ScootCoin. Todos los derechos reservados.</small></p>
-            <p class="credits">Desarrollado por Juan Miguel</p>
+          </address>
         </div>
-    </div>
-</footer>
-</body>
+
+        <div class="footer-center">
+          <h2>Enlaces de interés</h2>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="pages/about-us.html">Sobre nosotros</a></li>
+            <li>
+              <a href="pages/horario.html">Horario de atención al cliente</a>
+            </li>
+            <li><a href="pages/carrito.html">Carrito</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-right">
+          <p>
+            <small>&copy; 2026 ScootCoin. Todos los derechos reservados.</small>
+          </p>
+          <p class="credits">Desarrollado por Juan Miguel</p>
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>
