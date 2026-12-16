@@ -1,0 +1,426 @@
+/*Estilos generales que lo utilizan todas las paginas.*/
+
+/* En el body de todas las paginas se aplican las siguientes fuentes: */
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+    color: #111111;
+    overflow-x: clip;
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+}
+
+h1 {
+    text-align: center;
+}
+
+/* Estilo para el header */
+
+.contenedor-fijo {
+    position: sticky; /* se queda arriba al hacer scroll y ocupa su propio espacio */
+    top: 0; /*Indica donde se tiene que pegar el header*/
+    z-index: 1000; /*Se mantiene por encima de el resto de elementos de la pagina*/
+    background-color: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Una sola línea con Flexbox: logo + nombre + menú + buscador + iconos */
+
+header {
+    display: flex; /*Coloca a los hijos de forma horizontal*/
+    justify-content: space-between; /*Se encarga de repatir el espacio entre los elementos*/
+    align-items: center; /*Centra verticalmente*/
+    flex-wrap: wrap; /*Salta a otra linea si falta espacio en el ancho*/
+    gap: 15px; /*Separacion de 15 px*/
+    padding: 10px 40px; /*Margenes verticales y horizontales*/
+}
+
+.logo {
+    display: flex; /*Alineacion de forma horizontal todo lo que contenga la clase .logo*/
+    align-items: center; 
+    gap: 10px;
+    text-decoration: none; /*Eliminacion del subrayado de los enlaces*/
+}
+
+.logo img {
+    display: block; /* quita el hueco que deja una imagen en línea */
+    width: 60px;
+    height: 60px;
+}
+
+.nombre-sitio {
+    font-size: 1.7rem; /*Tamaño de fuente relativo*/
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #1e3a8a;
+}
+
+/* Buscador */
+header form {
+    flex: 0 1 220px; /* No crece (0), puede encogerse (1) y parte de 220px de base */
+    display: flex; /*Permite que varie el tamaño en funcion de la resolucion*/
+    min-width: 0;
+    margin: 0;
+}
+
+header form input {
+    width: 100%; /*Ocupa todo el ancho*/
+    padding: 8px 15px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    background-color: #f0f8ff;
+    outline: none;
+    transition: 0.3s; /*Suaviza el cambio entre cambio de campos*/
+}
+
+header form input:focus {
+    background-color: #ffffff;
+    border-color: #00ffff;
+    box-shadow: 0 0 5px rgba(0, 255, 255, 0.3); /*Efecto de sombra*/
+}
+
+/* Iconos de login y carrito */
+.carrazo {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.carrazo a {
+    display: block;
+}
+
+.carrazo img {
+    display: block;
+    width: 30px;
+    transition: transform 0.2s; /*Tiempo de la animacion*/
+}
+
+.carrazo img:hover {
+    transform: scale(1.1); /*Aumenta el tamaño de la imagen un 10% al pasar el puntero*/
+}
+
+/* 3. Menú y submenú*/
+nav {
+    flex: 1; /* ocupa el espacio libre entre el logo y el buscador */
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap; /*Pueden pasar los elementos a otra fila si no caben en la que estan (responsive)*/
+    gap: 5px 10px;
+    list-style: none; /*Quita las viñetas*/
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    display: block;
+    padding: 8px 14px;
+    border-radius: 6px; /*Esquina redondeada*/
+    color: #333333;
+    text-decoration: none;
+    font-size: 14px;
+    text-transform: uppercase; /*Texto a mayusculas*/
+    font-weight: 700;
+    white-space: nowrap; /*No permite que el texto de un enlace se parta en dos lineas*/
+    transition: background-color 0.3s; /*Transicion del color de fondo*/
+}
+
+nav a:hover,
+nav a:focus-visible {
+    background-color: #ccfbff; /*Fondo cyan al pasar el puntero*/
+}
+
+nav a:focus-visible {
+    outline: 2px solid #1e3a8a; /*Contorno azul por accesibilidad*/
+    /*Se resalta borde en azul si se da al tabulador (lo usan personas con discapacidad visual)*/
+    outline-offset: 2px;
+}
+
+/* Página actual (y "Accesorios" si se está en una de sus subpáginas) */
+nav a[aria-current="page"],
+.submenu:has(a[aria-current="page"]) > a {
+    background-color: #00ffff;
+    color: #0f172a;
+}
+
+.submenu {
+    position: relative; /* el desplegable se coloca respecto a este elemento */
+}
+
+.submenu > a::after {
+    content: " \25BE"; /* flechita que indica desplegable */
+}
+
+.submenu ul {
+    display: none; /*Se oculta el submenu por defecto*/
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 10; /*Asegura que tiene que quedarse por encima de el contenido principal*/
+    min-width: 170px;
+    flex-direction: column; /*Los enlaces se agrupan en una columna*/
+    align-items: stretch; /*Los enlaces ocupan el ancho del desplegable*/
+    gap: 0;
+    padding: 6px;
+    background-color: #ffffff;
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+}
+
+/* Se muestra con el puntero del ratón y al navegar con el teclado */
+.submenu:hover ul,
+.submenu:focus-within ul {
+    display: flex;
+}
+
+main {
+    flex: 1; /*Ocupa todo el espacio vertical sobrante*/
+}
+
+/* 4. Componentes compartidos en distintas páginas */
+
+/* Caja blanca centrada (horario, login y alta) */
+
+.caja {
+    max-width: 720px;
+    margin: 20px auto 0;
+    padding: 20px;
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+}
+
+.caja h1 {
+    color: #1d4ed8;
+}
+
+/* Botón (productos, carrito, login y alta) */
+.boton {
+    display: inline-block;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 20px;
+    background-color: #1e3a8a;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer; /*puntero con forma de manita cuando se pasa por encima*/
+    transition: background-color 0.3s;
+}
+
+.boton:hover {
+    background-color: #1d4ed8;
+}
+
+/* Variante en color aqua */
+.boton-aqua {
+    background-color: #00ffff;
+    color: #333333;
+}
+
+.boton-aqua:hover {
+    background-color: #00e0e0;
+}
+
+/* 5. Footer */
+footer {
+    background-color: #dbeafe;
+    border-top: 1px solid #bfdbfe; /*Borde superior*/
+    padding: 50px 0 30px;
+    margin-top: 50px;
+    font-size: 0.9rem; /*tamaño de fuente relativo dependiendo de la resolucion*/
+    color: #334155;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-left,
+.footer-center {
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer-center {
+    text-align: center;
+}
+
+.footer-right {
+    flex: 1;
+    text-align: right;
+}
+
+.footer-left h2,
+.footer-center h2 {
+    color: #1e3a8a;
+    margin: 0 0 15px;
+    font-size: 1rem;
+    letter-spacing: 1px;
+}
+
+.footer-left address {
+    font-style: normal; /*quita la cursiva de <address>*/
+}
+
+.footer-left p {
+    margin: 5px 0;
+    line-height: 1.6;
+}
+
+.footer-left a,
+.footer-center a {
+    color: #334155;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-left a:hover,
+.footer-center a:hover {
+    color: #1d4ed8;
+}
+
+.footer-center ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.footer-center li {
+    margin: 8px 0;
+}
+
+.footer-right p {
+    margin: 5px 0;
+}
+
+.footer-right small {
+    display: block;
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: #1e3a8a;
+}
+
+.credits {
+    font-size: 0.85rem;
+    color: #475569;
+}
+
+/* 6. Móvil (adaptacion para pantalla pequeña ) */
+
+/*Se van a aplicar los siguientes estilos cuando el ancho de la pantalla es de 900px o menos*/
+@media (max-width: 900px) {
+    header {
+        padding: 10px 15px; /*Se reduce el relleno lateral*/
+        gap: 10px; /*Se reduce separación entre elementos*/
+    }
+
+    .logo {
+        min-width: 0; /*adaptacion de el bloque logo sin que se desborde*/
+    }
+
+    .logo img {
+        width: 45px;
+        height: 45px;
+        flex-shrink: 0; /*Impide que la imagen se aplaste*/
+    }
+
+    .nombre-sitio {
+        font-size: 1.3rem;
+        overflow-wrap: break-word; /*Parte palabras si no da el espacio*/
+    }
+
+    /* Fila 1: logo, buscador e iconos. Fila 2: menú a todo el ancho */
+    header form {
+        order: 2; /*Se coloca la barra de busqueda en la segunda posicion*/
+        flex: 1; /*Ocupa espacio libre disponible*/
+    }
+
+    .carrazo {
+        order: 2;
+        gap: 14px;
+        flex-shrink: 0; /*Evita que los iconos se encojan*/
+    }
+
+    nav {
+        order: 3;
+        flex-basis: 100%; /*Hace que el menu ocupe el 100% del ancho*/
+    }
+
+    nav a {
+        padding: 6px 10px;
+        font-size: 13px;
+    }
+
+    /* el submenú se muestra en la misma fila */
+    .submenu,
+    .submenu ul,
+    .submenu:hover ul,
+    .submenu:focus-within ul {
+        display: contents; /*Hace que se muestren todos los enlaces*/
+    }
+
+    .submenu > a::after {
+        content: none; /*Oculta la flecha del desplegable*/
+    }
+
+    .caja {
+        margin: 15px 10px 0;
+    }
+
+    .footer-container {
+        padding: 0 15px;
+    }
+
+    .footer-left,
+    .footer-center,
+    .footer-right {
+        min-width: 0;
+        flex-basis: 100%;
+        text-align: center;
+        overflow-wrap: break-word;
+    }
+}
+
+/* Móviles estrechos: el buscador pasa a su propia fila */
+@media (max-width: 500px) {
+    .nombre-sitio {
+        font-size: 1.1rem;
+    }
+
+    .logo img {
+        width: 38px;
+        height: 38px;
+    }
+
+    header form {
+        order: 3;
+        flex-basis: 100%;
+    }
+
+    .carrazo {
+        order: 2;
+        margin-left: auto;
+        gap: 12px;
+    }
+
+    nav {
+        order: 4; /*Coloca el menu en el cuarto lugar, debajo del buscador*/
+    }
+}

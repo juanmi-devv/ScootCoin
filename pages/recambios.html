@@ -1,80 +1,129 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
+  <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Recambios</title>
     <link rel="icon" href="../Imagenes/favicon.png">
-    <link rel="stylesheet" href="../CSS/recambios.css">
-</head>
-<body>
+    <link rel="stylesheet" href="../CSS/main.css">
+    <link rel="stylesheet" href="../CSS/productos.css">
+  </head>
+  <body>
     <div class="contenedor-fijo">
-        <header>
-            <!-- Logo + nombre del sitio (enlazan a inicio) -->
-            <a class="logo" href="../index.html">
-                <img src="../Imagenes/gemini-svg (1).svg" alt="Logotipo de ScootCoin">
-                <span class="nombre-sitio">ScootCoin</span>
-            </a>
+      <header>
+        <!-- Logo + nombre del sitio (enlazan a inicio) -->
+        <a class="logo" href="../index.html">
+          <img src="../Imagenes/logo.svg" alt="Logotipo de ScootCoin" />
+          <span class="nombre-sitio">ScootCoin</span>
+        </a>
 
-            <!-- Menú principal en la misma línea que el logo -->
-            <nav aria-label="Principal">
-                <ul>
-                    <li><a href="../index.html">Inicio</a></li>
-                    <li><a href="about-us.html">About us</a></li>
-                    <li class="submenu">
-                        <a href="accesorios.html">Accesorios</a>
-                        <ul>
-                            <li><a href="manillares.html">Manillares</a></li>
-                            <li><a href="recambios.html" aria-current="page">Recambios</a></li>
-                        </ul>
-                    </li>
-                </ul>
-            </nav>
+        <!-- Menú principal, ahora en la misma línea que el logo -->
+        <nav aria-label="Principal">
+          <ul>
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="about-us.html">About us</a></li>
+            <li class="submenu">
+              <a href="accesorios.html">Accesorios</a>
+              <ul>
+                <li><a href="manillares.html">Manillares</a></li>
+                <li><a href="recambios.html" aria-current="page">Recambios</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
 
-            <form role="search">
-                <input type="search" placeholder="Buscar un producto..." aria-label="Buscar un producto">
-            </form>
+        <form role="search">
+          <input
+            type="search"
+            placeholder="Buscar un producto..."
+            aria-label="Buscar un producto"
+          />
+        </form>
 
-            <div class="carrazo">
-                <a href="login.html"><img src="../Imagenes/person_39dp_000000_FILL0_wght400_GRAD0_opsz40.svg" alt="Login"></a>
-                <a href="carrito.html"><img src="../Imagenes/shopping_cart_39dp_000000_FILL0_wght400_GRAD0_opsz40.svg" alt="Carrito"></a>
-            </div>
-        </header>
+        <div class="carrazo">
+          <a href="login.html"
+            ><img
+              src="../Imagenes/icono_login.svg"
+              alt="Login"
+          /></a>
+          <a href="carrito.html"
+            ><img
+              src="../Imagenes/icono_carro.svg"
+              alt="Carrito"
+          /></a>
+        </div>
+      </header>
     </div>
-    <main>
+
+    <main class="rejilla">
         <h1>Recambios</h1>
-        <figure tabindex="0">
+        <figure class="tarjeta recambio" tabindex="0">
             <figcaption>Ruedas</figcaption>
             <img src="../Imagenes/ruedas.svg" alt="Rueda de patinete eléctrico con neumático y llanta">
         </figure>
-        <figure tabindex="0">
+        <figure class="tarjeta recambio" tabindex="0">
             <figcaption>Lijas</figcaption>
             <img src="../Imagenes/lijas.svg" alt="Lija antideslizante para la tabla del patinete">
         </figure>
-        <figure tabindex="0">
+        <figure class="tarjeta recambio" tabindex="0">
             <figcaption>Puños</figcaption>
-            <img src="../Imagenes/puños.svg" alt="Par de puños de goma para el manillar del patinete">
+            <img src="../Imagenes/mangos.webp" alt="Par de puños de goma para el manillar del patinete">
         </figure>
-        <figure tabindex="0">
+        <figure class="tarjeta recambio" tabindex="0">
             <figcaption>Clamp</figcaption>
-            <img src="../Imagenes/clamp.svg" alt="Abrazadera (clamp) que sujeta el manillar a la horquilla">
+            <img src="../Imagenes/clamp.webp" alt="Abrazadera (clamp) que sujeta el manillar a la horquilla">
         </figure>
-        <figure tabindex="0">
+        <figure class="tarjeta recambio" tabindex="0">
             <figcaption>Horquillas</figcaption>
             <img src="../Imagenes/horquillas.svg" alt="Horquilla delantera donde se monta la rueda del patinete">
         </figure>
-        <figure tabindex="0">
+        <figure class="tarjeta recambio" tabindex="0">
             <figcaption>Direcciones</figcaption>
             <img src="../Imagenes/direcciones.svg" alt="Juego de dirección con rodamientos para el patinete">
         </figure>
-        <figure tabindex="0">
+        <figure class="tarjeta recambio" tabindex="0">
             <figcaption>Casco</figcaption>
             <img src="../Imagenes/casco1.svg" alt="Casco de protección para patinete">
         </figure>
-        <figure tabindex="0">
+        <figure class="tarjeta recambio" tabindex="0">
             <figcaption>Tabla</figcaption>
             <img src="../Imagenes/tabla1.svg" alt="Tabla (plataforma) del patinete donde se apoyan los pies">
         </figure>
     </main>
-</body>
+
+    <footer>
+      <div class="footer-container">
+        <div class="footer-left">
+          <h2>Datos de contacto</h2>
+          <address>
+            <p><strong>Teléfono:</strong> +34 951 521 009</p>
+            <p>
+              <strong>Email:</strong>
+              <a href="mailto:scootcoin@hotmail.com">scootcoin@hotmail.com</a>
+            </p>
+            <p><strong>Dirección:</strong> Por definir</p>
+          </address>
+        </div>
+
+        <div class="footer-center">
+          <h2>Enlaces de interés</h2>
+          <ul>
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="about-us.html">Sobre nosotros</a></li>
+            <li>
+              <a href="horario.html">Horario de atención al cliente</a>
+            </li>
+            <li><a href="carrito.html">Carrito</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-right">
+          <p>
+            <small>&copy; 2026 ScootCoin. Todos los derechos reservados.</small>
+          </p>
+          <p class="credits">Desarrollado por Juan Miguel</p>
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>

@@ -1,114 +1,129 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Horario de la tienda</title>
-  <link rel="stylesheet" href="../CSS/horario.css">
-</head>
-<body>
-  <div class="contenedor-fijo">
-        <header>
-            <!-- Logo + nombre del sitio (enlazan a inicio) -->
-            <a class="logo" href="../index.html">
-                <img src="../Imagenes/gemini-svg (1).svg" alt="Logotipo de ScootCoin">
-                <span class="nombre-sitio">ScootCoin</span>
-            </a>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horario de la tienda</title>
+    <link rel="icon" href="../Imagenes/favicon.png">
+    <link rel="stylesheet" href="../CSS/main.css">
+    <link rel="stylesheet" href="../CSS/horario.css">
+  </head>
+  <body>
+    <div class="contenedor-fijo">
+      <header>
+        <!-- Logo + nombre del sitio (enlazan a inicio) -->
+        <a class="logo" href="../index.html">
+          <img src="../Imagenes/logo.svg" alt="Logotipo de ScootCoin" />
+          <span class="nombre-sitio">ScootCoin</span>
+        </a>
 
-            <!-- Menú principal en la misma línea que el logo -->
-            <nav aria-label="Principal">
-                <ul>
-                    <li><a href="../index.html">Inicio</a></li>
-                    <li><a href="about-us.html">About us</a></li>
-                    <li class="submenu">
-                        <a href="accesorios.html">Accesorios</a>
-                        <ul>
-                            <li><a href="manillares.html">Manillares</a></li>
-                            <li><a href="recambios.html">Recambios</a></li>
-                        </ul>
-                    </li>
-                </ul>
-            </nav>
+        <!-- Menú principal, ahora en la misma línea que el logo -->
+        <nav aria-label="Principal">
+          <ul>
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="about-us.html">About us</a></li>
+            <li class="submenu">
+              <a href="accesorios.html">Accesorios</a>
+              <ul>
+                <li><a href="manillares.html">Manillares</a></li>
+                <li><a href="recambios.html">Recambios</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
 
-            <form role="search">
-                <input type="search" placeholder="Buscar un producto..." aria-label="Buscar un producto">
-            </form>
+        <form role="search">
+          <input
+            type="search"
+            placeholder="Buscar un producto..."
+            aria-label="Buscar un producto"
+          />
+        </form>
 
-            <div class="carrazo">
-                <a href="login.html"><img src="../Imagenes/person_39dp_000000_FILL0_wght400_GRAD0_opsz40.svg" alt="Login"></a>
-                <a href="carrito.html"><img src="../Imagenes/shopping_cart_39dp_000000_FILL0_wght400_GRAD0_opsz40.svg" alt="Carrito"></a>
-            </div>
-        </header>
+        <div class="carrazo">
+          <a href="login.html"
+            ><img
+              src="../Imagenes/icono_login.svg"
+              alt="Login"
+          /></a>
+          <a href="carrito.html"
+            ><img
+              src="../Imagenes/icono_carro.svg"
+              alt="Carrito"
+          /></a>
+        </div>
+      </header>
     </div>
 
-  <main>
-    <h1>Horario de la tienda</h1>
+    <main class="caja">
+      <h1>Horario de la tienda</h1>
 
-    <div class="tabla-contenedor" tabindex="0" role="region" aria-label="Tabla de horario, desplazable en horizontal">
-      <table>
-        <caption>Horario de apertura de lunes a domingo y festivos</caption>
-        <thead>
-          <tr>
-            <th scope="col">Día</th>
-            <th scope="col">Mañana</th>
-            <th scope="col">Tarde</th>
-            <th scope="col">Observaciones</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Lunes</th>
-            <td>09:30 – 14:00</td>
-            <td>16:30 – 20:30</td>
-            <td>Horario partido</td>
-          </tr>
-          <tr>
-            <th scope="row">Martes</th>
-            <td>09:30 – 14:00</td>
-            <td>16:30 – 20:30</td>
-            <td>Horario partido</td>
-          </tr>
-          <tr>
-            <th scope="row">Miércoles</th>
-            <td>09:30 – 14:00</td>
-            <td>16:30 – 20:30</td>
-            <td>Horario partido</td>
-          </tr>
-          <tr>
-            <th scope="row">Jueves</th>
-            <td>09:30 – 14:00</td>
-            <td>16:30 – 20:30</td>
-            <td>Horario partido</td>
-          </tr>
-          <tr>
-            <th scope="row">Viernes</th>
-            <td>09:30 – 14:00</td>
-            <td>16:30 – 21:00</td>
-            <td>Cierre más tarde por la tarde</td>
-          </tr>
-          <tr>
-            <th scope="row">Sábado</th>
-            <td>10:00 – 14:00</td>
-            <td>17:00 – 20:00</td>
-            <td>Horario reducido</td>
-          </tr>
-          <tr>
-            <th scope="row">Domingo</th>
-            <td colspan="2" class="cerrado">Cerrado</td>
-            <td>Abrimos el lunes</td>
-          </tr>
-          <tr>
-            <th scope="row">Festivos</th>
-            <td colspan="2" class="cerrado">Cerrado</td>
-            <td>Consulta el calendario local</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+      <div class="tabla-contenedor" tabindex="0" role="region" aria-label="Tabla de horario, desplazable en horizontal">
+        <table>
+          <caption>Horario de apertura de lunes a domingo y festivos</caption>
+          <thead>
+            <tr>
+              <th scope="col">Día</th>
+              <th scope="col">Mañana</th>
+              <th scope="col">Tarde</th>
+              <th scope="col">Observaciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Lunes</th>
+              <td>09:30 – 14:00</td>
+              <td>16:30 – 20:30</td>
+              <td>Horario partido</td>
+            </tr>
+            <tr>
+              <th scope="row">Martes</th>
+              <td>09:30 – 14:00</td>
+              <td>16:30 – 20:30</td>
+              <td>Horario partido</td>
+            </tr>
+            <tr>
+              <th scope="row">Miércoles</th>
+              <td>09:30 – 14:00</td>
+              <td>16:30 – 20:30</td>
+              <td>Horario partido</td>
+            </tr>
+            <tr>
+              <th scope="row">Jueves</th>
+              <td>09:30 – 14:00</td>
+              <td>16:30 – 20:30</td>
+              <td>Horario partido</td>
+            </tr>
+            <tr>
+              <th scope="row">Viernes</th>
+              <td>09:30 – 14:00</td>
+              <td>16:30 – 21:00</td>
+              <td>Cierre más tarde por la tarde</td>
+            </tr>
+            <tr>
+              <th scope="row">Sábado</th>
+              <td>10:00 – 14:00</td>
+              <td>17:00 – 20:00</td>
+              <td>Horario reducido</td>
+            </tr>
+            <tr>
+              <th scope="row">Domingo</th>
+              <td colspan="2" class="cerrado">Cerrado</td>
+              <td>Abrimos el lunes</td>
+            </tr>
+            <tr>
+              <th scope="row">Festivos</th>
+              <td colspan="2" class="cerrado">Cerrado</td>
+              <td>Consulta el calendario local</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-    <p class="nota">En los días previos a un festivo mantenemos el horario habitual.</p>
-  </main>
-  <footer>
+      <p class="nota">En los días previos a un festivo mantenemos el horario habitual.</p>
+    </main>
+
+    <footer>
       <div class="footer-container">
         <div class="footer-left">
           <h2>Datos de contacto</h2>
@@ -142,5 +157,5 @@
         </div>
       </div>
     </footer>
-</body>
+  </body>
 </html>

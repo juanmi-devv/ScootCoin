@@ -1,0 +1,172 @@
+/*
+CSS que se usa en Inicio, Accesorios, Manillares y Recambios 
+*/ 
+
+main {
+    text-align: center; /*Centramos el contenido*/
+    padding-top: 20px; 
+}
+
+/*  Tarjeta base (común a todos los productos) */
+.tarjeta {
+    display: flex;
+    flex-direction: column; /*Agrupamos en columnas*/
+    align-items: center;
+    box-sizing: border-box;
+    padding: 16px;
+    background-color: #ffffff;
+    border: 2px solid transparent; /* evita saltos al hacer hover */
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); /*Sombras*/
+    /*Cambio de las propiedades en 0.3 s*/
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s, background-color 0.3s;
+}
+
+.tarjeta:hover, /*al pasar puntero por encima del elemento*/
+.tarjeta:focus-visible { /*Al navegar con teclado (accesibilidad)*/
+    transform: translateY(-6px); /*Eleva la tarjeta*/
+    border-color: #1d4ed8; /*Colorea el borde a azul*/
+    box-shadow: 0 10px 20px rgba(29, 78, 216, 0.25); /*Sombra medio transparente*/
+}
+
+.tarjeta img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1; /*Forzar que el contenedor siempre sea cuadrado*/
+    object-fit: contain;
+}
+
+/*  Inicio  */
+.titulo-seccion {
+    font-size: 1.5rem;
+    color: #333;
+}
+
+.productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /*Creacion de columnas para rellenar el espacio*/
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    text-align: left;
+}
+
+.tarjeta-nombre {
+    align-self: flex-start; /*Alinear elementos a la izquierda del eje flex*/
+    margin: 12px 0 4px;
+    font-size: 1.1rem;
+    font-weight: 400;
+    line-height: 1.3;
+    color: #333;
+}
+
+.tarjeta-marca {
+    display: block;
+    font-weight: 700;
+    text-transform: uppercase; /*Texto a mayusculas*/
+}
+
+/*  Accesorios y Manillares  */
+.categoria {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; /*Si no cabe la tarjeta baja a la siguiente linea*/
+    gap: 20px;
+    padding: 0 40px;
+}
+
+.categoria h2 {
+    width: 100%;
+    margin: 40px 0 0;
+}
+
+.producto {
+    width: 280px;
+    max-width: 100%;
+}
+
+.producto h3 {
+    margin: 12px 0 4px;
+    font-size: 1.1rem;
+}
+
+.precio {
+    margin: 0 0 12px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1e3a8a;
+}
+
+/*  Recambios  */
+.rejilla {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 columnas iguales */
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.rejilla h1 {
+    grid-column: 1 / -1; /* el título ocupa todo el ancho */
+    font-size: 2.5rem;
+    color: #222;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.recambio {
+    justify-content: space-between;
+    margin: 0; /* quita el margen por defecto de figure */
+    padding: 30px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.recambio:hover,
+.recambio:focus-visible {
+    background-color: #f0fbff; /*Cambio del color de fondo al navegar sobre el elemento*/
+}
+
+.recambio figcaption {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #333;
+    overflow-wrap: anywhere; /*romper palabras largas si no caben*/
+}
+
+.recambio:hover figcaption,
+.recambio:focus-visible figcaption {
+    color: #1d4ed8; /*Cambio del color del texto*/
+}
+
+.recambio img {
+    max-width: 180px;
+    margin-top: 15px;
+    transition: transform 0.3s; /*Tiempo que va a tardar en darse la animación*/
+}
+
+.recambio:hover img,
+.recambio:focus-visible img {
+    transform: scale(1.1); /*Ampliación de la imagen un 10%*/
+}
+
+/*  Móvil y tablet */
+@media (max-width: 900px) {
+    .productos,
+    .categoria {
+        padding: 0 15px;
+    }
+
+    .rejilla {
+        grid-template-columns: repeat(2, 1fr); /*Se pasa a dos columnas por la falta de espacio*/
+        gap: 15px;
+    }
+
+    .recambio figcaption {
+        font-size: 1.1rem; /*Reducción del tamaño de la fuente*/
+    }
+}

@@ -1,18 +1,19 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
+  <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Carrito</title>
     <link rel="icon" href="../Imagenes/favicon.png">
+    <link rel="stylesheet" href="../CSS/main.css">
     <link rel="stylesheet" href="../CSS/carrito.css">
-</head>
-<body>
+  </head>
+  <body>
     <div class="contenedor-fijo">
       <header>
-        <!-- Logo + nombre del sitio (enlazan a inicio) -->
+        <!-- Logo y nombre del sitio -->
         <a class="logo" href="../index.html">
-          <img src="../Imagenes/gemini-svg (1).svg" alt="Logotipo de ScootCoin" />
+          <img src="../Imagenes/logo.svg" alt="Logotipo de ScootCoin" />
           <span class="nombre-sitio">ScootCoin</span>
         </a>
 
@@ -30,7 +31,7 @@
             </li>
           </ul>
         </nav>
-
+        <!--Barra de búsqueda-->
         <form role="search">
           <input
             type="search"
@@ -42,29 +43,30 @@
         <div class="carrazo">
           <a href="login.html"
             ><img
-              src="../Imagenes/person_39dp_000000_FILL0_wght400_GRAD0_opsz40.svg"
+              src="../Imagenes/icono_login.svg"
               alt="Login"
           /></a>
           <a href="carrito.html"
             ><img
-              src="../Imagenes/shopping_cart_39dp_000000_FILL0_wght400_GRAD0_opsz40.svg"
+              src="../Imagenes/icono_carro.svg"
               alt="Carrito"
           /></a>
         </div>
       </header>
     </div>
+
     <main>
         <h1>Mi cesta</h1>
         <aside>
-            <img src="../Imagenes/carritologo.svg" alt="logo carrito" width="40">
+            <img src="../Imagenes/icono_carro.svg" alt="" width="40">
         </aside>
-        <section>
-            <h4 style="font-size: 20px;">Tu carrito está vacío</h4>
-            <address>Tu cesta está tan vacía que podrías oír grillos.</address>
+        <section class="carrito-vacio">
+            <h2>Tu carrito está vacío</h2>
+            <p>Tu cesta está tan vacía que podrías oír grillos.</p>
         </section>
-        <br>
-        <a href="../index.html" class="boton-simple">Explorar artículos</a>
+        <a href="../index.html" class="boton boton-aqua">Explorar artículos</a>
     </main>
+
     <footer>
       <div class="footer-container">
         <div class="footer-left">
@@ -99,5 +101,5 @@
         </div>
       </div>
     </footer>
-</body>
+  </body>
 </html>

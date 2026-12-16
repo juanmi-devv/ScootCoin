@@ -1,0 +1,99 @@
+
+/*  Estilo común en los dos formularios  */
+
+.formulario input[type="text"],
+.formulario input[type="email"],
+.formulario input[type="tel"],
+.formulario input[type="password"],
+.formulario input[type="date"],
+.formulario input[type="number"],
+.formulario select,
+.formulario textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 12px;
+    font-family: inherit;
+    font-size: 15px;
+    border: 1px solid #bbbbbb;
+    border-radius: 6px;
+}
+
+.formulario input:focus,
+.formulario select:focus,
+.formulario textarea:focus {
+    outline: none;
+    border-color: #1d4ed8;
+}
+
+/*  Login  */
+.form-login {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    max-width: 360px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.form-login h1 {
+    margin: 0;
+}
+
+.form-login label,
+.form-login .boton {
+    width: 100%;
+}
+
+.registro-enlace p {
+    margin: 10px 0 6px;
+    color: #444444;
+    font-size: 14px;
+}
+
+.registro-enlace a {
+    color: #1d4ed8;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.registro-enlace a:hover {
+    text-decoration: underline;
+}
+
+/*  Darse de alta  */
+fieldset {
+    border: 1px solid #cccccc;
+    border-left: 4px solid #1d4ed8;
+    border-right: 4px solid #1d4ed8;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 18px;
+}
+
+legend {
+    font-weight: bold;
+    padding: 0 6px;
+}
+
+.campo {
+    margin-bottom: 12px;
+}
+
+.campo > label,
+.etiqueta-grupo {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.opcion {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.contenedor-boton {
+    text-align: right;
+}

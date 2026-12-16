@@ -1,22 +1,23 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ScootCoin - Inicio</title>
-    <link rel="icon" href="Imagenes/favicon.png" />
-    <link rel="stylesheet" href="CSS/style.css" />
+    <link rel="icon" href="Imagenes/favicon.png">
+    <link rel="stylesheet" href="CSS/main.css">
+    <link rel="stylesheet" href="CSS/productos.css">
   </head>
   <body>
     <div class="contenedor-fijo">
       <header>
-        <!-- Logo + nombre del sitio (enlazan a inicio) -->
+        <!-- Logo y nombre del sitio (enlazan a inicio) -->
         <a class="logo" href="index.html">
-          <img src="Imagenes/gemini-svg (1).svg" alt="Logotipo de ScootCoin" />
+          <img src="Imagenes/logo.svg" alt="Logotipo de ScootCoin" />
           <span class="nombre-sitio">ScootCoin</span>
         </a>
 
-        <!-- Menú principal, ahora en la misma línea que el logo -->
+        <!-- Menú principal -->
         <nav aria-label="Principal">
           <ul>
             <li><a href="index.html" aria-current="page">Inicio</a></li>
@@ -42,12 +43,12 @@
         <div class="carrazo">
           <a href="pages/login.html"
             ><img
-              src="Imagenes/person_39dp_000000_FILL0_wght400_GRAD0_opsz40.svg"
+              src="Imagenes/icono_login.svg"
               alt="Login"
           /></a>
           <a href="pages/carrito.html"
             ><img
-              src="Imagenes/shopping_cart_39dp_000000_FILL0_wght400_GRAD0_opsz40.svg"
+              src="Imagenes/icono_carro.svg"
               alt="Carrito"
           /></a>
         </div>
@@ -58,6 +59,7 @@
       <section>
         <h2 class="titulo-seccion">Recomendado para usted</h2>
         <div class="productos">
+          <!--Creamos una tarjeta de producto con su titulo y foto -->
           <article class="tarjeta">
             <img
               src="Imagenes/scooter1.svg"
@@ -109,7 +111,7 @@
         </div>
       </section>
     </main>
-
+    <!--Creamos el footer en el que meteremos la información de contacto, enlaces de interés y derechos de autor-->
     <footer>
       <div class="footer-container">
         <div class="footer-left">
@@ -123,7 +125,7 @@
             <p><strong>Dirección:</strong> Por definir</p>
           </address>
         </div>
-
+        
         <div class="footer-center">
           <h2>Enlaces de interés</h2>
           <ul>
@@ -135,7 +137,7 @@
             <li><a href="pages/carrito.html">Carrito</a></li>
           </ul>
         </div>
-
+        <!--Autoría-->
         <div class="footer-right">
           <p>
             <small>&copy; 2026 ScootCoin. Todos los derechos reservados.</small>
